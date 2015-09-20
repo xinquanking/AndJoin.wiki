@@ -1,6 +1,6 @@
 With AndJoin, a tester is not required to be familiar with how to control the device before s/he can start writing your own testcases. 
-The only prerequisit is basic python programming abilities.
-### start customizing AndJoin for your App and run your first automated test
+The only prerequisit is basic python programming abilities which make the tester more like a SDET.
+### Start customizing AndJoin for your App and run your first automated test
 #### Configure config.ini
  * provide the values for each mandatory parameters following the guidance inline
    ```ini
@@ -97,7 +97,26 @@ APP_VERSION = 1.0
 #### Customize test report (OPTIONAL)
  * implement generateTestReport() in AppTester.py, or just use the sample implementation provided.
 
-#### Organize your testcases and test suites
+#### Get the view id
+Now you could start writing your testcases. But before you can do that, you need to be aware of how to locate the view you're going to test and find its view id.
+
+There're 3 ways to find it:
+ * use the test script "view_id_finder.py" provided in tools directory (RECOMMENDED)
+```bash
+your_username@your_hostname:~/workspace/AndJoin$./tools/view_id_finder.py
+```
+ * use "Hierarchy Viewer" which is shipped inside Android SDK
+to start it, run:
+```bash
+$monitor &
+```
+ * use "uiautomator" which is also part of Android SDK
+to start it, run:
+```bash
+$uiautomator &
+```
+
+#### Write your testcases and Organize them in test suites
  * testcase files have suffix '.tc'. I already provided a sample testcase named "example.tc" under "tc" directory. You may copy that and rename it to whatever.tc as you wish.
  * change the section values. e.g. the line before @TITLE specifies the test title and @DESC specifies the description. (NOTE: DO NOT append your title next to @TITLE, just make sure you start on a new line.)
  * provide the test steps under @SETUP, @VALIDATION and @TEARDOWN respectively.
@@ -110,9 +129,25 @@ APP_VERSION = 1.0
   * suite files have suffix '.ts'. Again, I already provided a sample test suite file named "example.ts" under "ts" directory. You may copy that and rename it to whatever.ts you wish.
   * To add new testcases, start a new line, add the testcase filename(without suffix) and a descriptive message with colon in the middle. One line for one testcase - that's the rule ;)
 
-#### configure the DEFAULT_TEST_SUITE in AppTestRunner.py
+#### Configure the DEFAULT_TEST_SUITE in AppTestRunner.py
 Now you should be able to run your first test! try:
 ```bash
 your_username@your_hostname:~/workspace/AndJoin$./AppTester.py your_suite_name
 ```
+#### Debug your testcases
+you may use the testcase_debugger.py in tools directory to debug your new testcase immediately without adding it to a test suite as below.
+
+```bash
+your_username@your_hostname:~/workspace/AndJoin$./tools/testcase_debugger.py -f tc/example.tc
+```
+this test script will generate detailed log to help you find any issue with your testcase.
+
+#### Add your own test methods (Advanced)
+You may combine some of the basic device control methods into a single method so that you can simplify your testcases by adding only one line to do all the steps included. here's how to make it:
+1. define your method name
+2. append "do_" to your defined name as the method name and add it as a member of class AppTestRunner in AppTestRunner.py
+3. call the required methods as your testcase requires one by one
+4. verify your new method
+
+
 Good Luck!
