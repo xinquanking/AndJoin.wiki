@@ -1,27 +1,27 @@
-With AndJoin, a tester is not required to be familiar with how to control the device before s/he can start writing your own testcases. 
-The only prerequisit is basic python programming abilities which make the tester more like a SDET.
-### Start customizing AndJoin for your App and run your first automated test
+With AndJoin, any tester with basic python programming experience can write automated testcases without knowing how to control a Android device.
+
+## Start customizing AndJoin for your App and run your first automated test
 #### Configure config.ini
  * provide the values for each mandatory parameters following the guidance inline
    ```ini
    [APP]
-# the product's full name used in test report
-PRODUCT_NAME=apidemos
+   # the product's full name used in test report
+   PRODUCT_NAME=apidemos
 
-# the short name of the product that may be used in build filename
-PRODUCT_SHORT_NAME=apis
+   # the short name of the product that may be used in build filename
+   PRODUCT_SHORT_NAME=apis
 
-# the android package name, e.g. com.google.map
-APP_PKG_NAME=com.example.android.apis
+   # the android package name, e.g. com.google.map
+   APP_PKG_NAME=com.example.android.apis
 
-# the filename of the app log on device
-APPLOG_FILE=
+   # the filename of the app log on device
+   APPLOG_FILE=
 
-# the app's version prefix used to verify the installed apk file version. e.g. '3.0.' (OPTIONAL)
-APP_VERSION_PREFIX = 1.0.
+   # the app's version prefix used to verify the installed apk file version. e.g. '3.0.' (OPTIONAL)
+   APP_VERSION_PREFIX = 1.0.
 
-#""" the app's version used to locate the build apk file. e.g. '1.0.0_rel' """
-APP_VERSION = 1.0
+   # the app's version used to locate the build apk file. e.g. '1.0.0_rel'
+   APP_VERSION = 1.0
    ```
  * provide the values for the optional parameters
 
@@ -97,23 +97,26 @@ APP_VERSION = 1.0
 #### Customize test report (OPTIONAL)
  * implement generateTestReport() in AppTester.py, or just use the sample implementation provided.
 
-#### Get the view id
-Now you could start writing your testcases. But before you can do that, you need to be aware of how to locate the view you're going to test and find its view id.
+## Write your testcases
+
+Now you could start writing your testcases. But before you can do that, you need to be aware of how to locate the view you're going to test and how to get its view id.
+
+#### Locate the view and get the id
 
 There're 3 ways to find it:
- * use the test script "view_id_finder.py" provided in tools directory (RECOMMENDED)
+ * use the test script "view_id_finder.py" provided in tools directory **(RECOMMENDED)**
 ```bash
-your_username@your_hostname:~/workspace/AndJoin$./tools/view_id_finder.py
+~/workspace/AndJoin$ tools/view_id_finder.py
 ```
  * use "Hierarchy Viewer" which is shipped inside Android SDK
 to start it, run:
 ```bash
-$monitor &
+~/workspace/AndJoin$ monitor &
 ```
  * use "uiautomator" which is also part of Android SDK
 to start it, run:
 ```bash
-$uiautomator &
+~/workspace/AndJoin$ uiautomator &
 ```
 
 #### Write your testcases and Organize them in test suites
@@ -122,27 +125,31 @@ $uiautomator &
  * provide the test steps under @SETUP, @VALIDATION and @TEARDOWN respectively.
   * Don't know what test steps are available? Try this under your work directory:
   ```bash
-  your_username@your_hostname:~/workspace/AndJoin$./helper.py
+  ~/workspace/AndJoin$ ./helper.py
   ```
   it will list all the available test commands with format and examples.
  * Create test suite file
   * suite files have suffix '.ts'. Again, I already provided a sample test suite file named "example.ts" under "ts" directory. You may copy that and rename it to whatever.ts you wish.
   * To add new testcases, start a new line, add the testcase filename(without suffix) and a descriptive message with colon in the middle. One line for one testcase - that's the rule ;)
 
+check below for a sample testcase and a test suite:
+
+![case and suite](http://oo6n0ltcv.bkt.clouddn.com/AndJoin_suite_and_case.png)
+
 #### Configure the DEFAULT_TEST_SUITE in AppTestRunner.py
 Now you should be able to run your first test! try:
 ```bash
-your_username@your_hostname:~/workspace/AndJoin$./AppTester.py your_suite_name
+~/workspace/AndJoin$ ./AppTester.py your_suite_name
 ```
 #### Debug your testcases
 you may use the testcase_debugger.py in tools directory to debug your new testcase immediately without adding it to a test suite as below.
 
 ```bash
-your_username@your_hostname:~/workspace/AndJoin$./tools/testcase_debugger.py -f tc/example.tc
+~/workspace/AndJoin$ ./tools/testcase_debugger.py -f tc/example.tc
 ```
 this test script will generate detailed log to help you find any issue with your testcase.
 
-#### Add your own test methods (Advanced)
+## Add your own test methods (Advanced)
 You may combine some of the basic device control methods into a single method so that you can simplify your testcases by adding only one line to do all the steps included. here's how to make it:
 1. define your method name
 2. append "do_" to your defined name as the method name and add it as a member of class AppTestRunner in AppTestRunner.py
