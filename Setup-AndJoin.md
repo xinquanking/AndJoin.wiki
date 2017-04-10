@@ -1,11 +1,11 @@
-###Setup Your Ubuntu Test Server
+## Setup Your Ubuntu Test Server
 
-####1. install open-ssh server
+#### 1. install open-ssh server
 
 ```bash
 sudo apt-get install openssh-server
 ```
-####2. install and configure Java 7
+#### 2. install and configure Java 7
 
 ```bash
 sudo add-apt-repository ppa:webupd8team/java
@@ -18,13 +18,13 @@ Reference:
 http://blog.csdn.net/longshengguoji/article/details/38466915
 http://www.linuxidc.com/Linux/2014-05/101038.htm
 
-####3. install ia32 libs
+#### 3. install ia32 libs
 ```bash
 sudo apt-get install -y libc6-i386 lib32stdc++6 lib32gcc1 lib32ncurses5 lib32z1
 ```
 Reference: http://www.cnblogs.com/sink_cup/archive/2011/10/31/ubuntu_x64_android_sdk_java.html
 
-####4. install Android SDK
+#### 4. install Android SDK
 ```bash
 cd ~/Downloads/
 wget http://dl.google.com/android/android-sdk_r22.6.2-linux.tgz
@@ -34,8 +34,9 @@ echo 'export PATH="$PATH:$ANDROID_HOME/tools:$ANDROID_HOME/platform-tools"' >> ~
 ```
 
 ### Setup AndJoin
-unzip the package you downloaded to a directory, e.g. /home/your_username/workspace/AndJoin
-start an Android emulator, or connect a Android device to the host machine via USB cable.
+Unzip the package you downloaded to a directory, e.g. /home/your_username/workspace/AndJoin
+
+Start an Android emulator (avd or Genymotion emulator), or connect a Android device to the host machine via USB cable.
 #### test your environment
 ```bash
 $cd /home/your_username/workspace/AndJoin
