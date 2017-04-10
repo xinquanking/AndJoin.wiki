@@ -134,7 +134,7 @@ to start it, run:
 
 check below for a sample testcase and a test suite:
 
-![case and suite](http://oo6n0ltcv.bkt.clouddn.com/AndJoin_suite_and_case.png)
+![case and suite](http://oo6n0ltcv.bkt.clouddn.com/AndJoin_suite_and_tc.png)
 
 #### Configure the DEFAULT_TEST_SUITE in AppTestRunner.py
 Now you should be able to run your first test! try:
